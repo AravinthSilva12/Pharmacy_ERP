@@ -33,7 +33,7 @@ enum class Formulation {
 }
 
 enum class Storage {
-   AMBIENT,
+    AMBIENT,
     COOL,
     COLD_CHAIN,
     FREEZER
@@ -46,6 +46,7 @@ enum class LightProtection {
 }
 
 enum class DrugType {
+    GENERIC,
     ANTI_INFECTIVE,
     CARDIOVASCULAR,
     ANTIDIABETIC,

@@ -9,6 +9,7 @@ class AdjustBatchStockUseCase(
     private val batchRepository: BatchRepository,
     private val stockLogRepository: StockLogRepository
 ){
+    @Suppress("SuspiciousIndentation")
     suspend operator fun invoke(
         batchId: Long,
         quantityDelta: Int,
