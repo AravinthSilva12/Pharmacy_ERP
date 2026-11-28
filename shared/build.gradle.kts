@@ -45,7 +45,7 @@
                 implementation(libs.compose.uiToolingPreview)
                 implementation(libs.androidx.lifecycle.viewmodelCompose)
                 implementation(libs.androidx.lifecycle.runtimeCompose)
-
+                implementation("org.jetbrains.compose.material:material-icons-core:1.7.3")
                 // Architecture, Storage & Network Infrastructure
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.kotlinx.serialization.json)
