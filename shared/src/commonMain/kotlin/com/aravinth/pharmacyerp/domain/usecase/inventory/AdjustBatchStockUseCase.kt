@@ -1,4 +1,4 @@
-package com.aravinth.pharmacyerp.domain.usecase
+package com.aravinth.pharmacyerp.domain.usecase.inventory
 
 import com.aravinth.pharmacyerp.domain.model.inventory.EventType
 import com.aravinth.pharmacyerp.domain.model.inventory.StockLog

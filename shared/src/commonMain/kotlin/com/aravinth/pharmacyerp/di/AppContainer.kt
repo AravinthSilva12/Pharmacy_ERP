@@ -6,9 +6,9 @@ import com.aravinth.pharmacyerp.data.repository.inventory.InMemoryStockLogReposi
 import com.aravinth.pharmacyerp.domain.repository.inventory.BatchRepository
 import com.aravinth.pharmacyerp.domain.repository.inventory.ItemRepository
 import com.aravinth.pharmacyerp.domain.repository.inventory.StockLogRepository
-import com.aravinth.pharmacyerp.domain.usecase.AdjustBatchStockUseCase
-import com.aravinth.pharmacyerp.domain.usecase.GetFefoBatchUseCase
-import com.aravinth.pharmacyerp.domain.usecase.GetInventoryAlertsUseCase
+import com.aravinth.pharmacyerp.domain.usecase.inventory.AdjustBatchStockUseCase
+import com.aravinth.pharmacyerp.domain.usecase.inventory.GetFefoBatchUseCase
+import com.aravinth.pharmacyerp.domain.usecase.inventory.GetInventoryAlertsUseCase
 
 class AppContainer() {
     val itemRepository: ItemRepository = InMemoryItemRepository()

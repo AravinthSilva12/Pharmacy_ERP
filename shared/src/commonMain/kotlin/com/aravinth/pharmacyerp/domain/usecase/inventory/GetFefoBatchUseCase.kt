@@ -1,4 +1,4 @@
-package com.aravinth.pharmacyerp.domain.usecase
+package com.aravinth.pharmacyerp.domain.usecase.inventory
 import com.aravinth.pharmacyerp.domain.model.inventory.Batch
 import com.aravinth.pharmacyerp.domain.repository.inventory.BatchRepository
 import kotlinx.coroutines.flow.Flow
