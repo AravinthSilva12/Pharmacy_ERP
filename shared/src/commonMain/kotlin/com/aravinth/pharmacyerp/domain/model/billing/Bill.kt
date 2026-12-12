@@ -5,8 +5,6 @@ data class Bill(
     val invoiceNumber: String,
     val customerId: Long? = null,
     val customerName: String = "",
-    val doctorName: String = "",
-    val doctorRegNo: String = "",
     val items: List<BillItem>,
     val taxableAmount: Double = 0.0,
     val cgstAmount: Double,
@@ -16,5 +14,7 @@ data class Bill(
     val paymentMode: PaymentMode,
     val paymentSplits: List<PaymentSplit> = emptyList(),
     val status: BillStatus = BillStatus.COMPLETED,
-    val billedAtIso: String
+    val billedAtIso: String,
+    val dispatcherId: String,
+    val schComplianceDetails: SCHComplianceDetails? = null
 )

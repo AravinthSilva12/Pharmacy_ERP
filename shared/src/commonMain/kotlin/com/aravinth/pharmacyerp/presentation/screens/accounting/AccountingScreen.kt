@@ -1,4 +1,4 @@
-package com.aravinth.pharmacyerp.presentation.screens
+package com.aravinth.pharmacyerp.presentation.screens.accounting
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,10 +9,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 @Composable
-fun ProcurementScreen() {
+fun AccountingScreen() {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Text(
-            text = "Procurement Module",
+            text = "Accounting Module",
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.onBackground
         )

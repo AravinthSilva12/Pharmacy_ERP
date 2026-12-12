@@ -1,4 +1,4 @@
-package com.aravinth.pharmacyerp.presentation.screens
+package com.aravinth.pharmacyerp.presentation.screens.inventory
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,10 +9,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 @Composable
-fun CrmScreen() {
+fun InventoryScreen() {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Text(
-            text = "CRM Module",
+            text = "Inventory Module",
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.onBackground
         )

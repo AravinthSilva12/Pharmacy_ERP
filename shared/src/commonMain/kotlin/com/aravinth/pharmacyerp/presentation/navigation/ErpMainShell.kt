@@ -27,11 +27,11 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.aravinth.pharmacyerp.presentation.screens.AccountingScreen
-import com.aravinth.pharmacyerp.presentation.screens.BillingScreen
-import com.aravinth.pharmacyerp.presentation.screens.CrmScreen
-import com.aravinth.pharmacyerp.presentation.screens.InventoryScreen
-import com.aravinth.pharmacyerp.presentation.screens.ProcurementScreen
+import com.aravinth.pharmacyerp.presentation.screens.accounting.AccountingScreen
+import com.aravinth.pharmacyerp.presentation.screens.billing.BillingScreen
+import com.aravinth.pharmacyerp.presentation.screens.crm.CrmScreen
+import com.aravinth.pharmacyerp.presentation.screens.inventory.InventoryScreen
+import com.aravinth.pharmacyerp.presentation.screens.procurement.ProcurementScreen
 
 @Composable
 fun ErpMainShell(navigationMode: NavigationMode) {
