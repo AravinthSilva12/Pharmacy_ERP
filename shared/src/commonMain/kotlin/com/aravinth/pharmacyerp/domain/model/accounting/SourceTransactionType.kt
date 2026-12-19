@@ -6,5 +6,6 @@ enum class SourceTransactionType {
     KHATA_PAYMENT,
     VENDOR_PAYMENT,
     STOCK_ADJUSTMENT,
+    BILL_VOID,
     EXPENSE
 }

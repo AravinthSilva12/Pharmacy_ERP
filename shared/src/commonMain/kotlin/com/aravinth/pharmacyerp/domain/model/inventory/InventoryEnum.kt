@@ -94,5 +94,6 @@ enum class EventType {
     POS_BILLING,
     STOCK_INWARD,
     PRICE_SHIFT,
-    ADJUSTMENT
+    ADJUSTMENT,
+    VOID_BILL
 }

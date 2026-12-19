@@ -3,6 +3,8 @@ package com.aravinth.pharmacyerp.domain.usecase.billing
 import com.aravinth.pharmacyerp.domain.model.billing.PaymentMode
 import com.aravinth.pharmacyerp.domain.model.billing.PaymentSplit
 import com.aravinth.pharmacyerp.domain.model.billing.PaymentValidationResult
+import com.aravinth.pharmacyerp.util.roundToPaise
+
 
 class ValidatePaymentUseCase {
     operator fun invoke(
@@ -70,4 +72,3 @@ class ValidatePaymentUseCase {
     }
 }
 
-private fun Double.roundToPaise(): Double = kotlin.math.round(this * 100.0) / 100.0

@@ -7,7 +7,7 @@ data class Customer(
     val address: String = "",
     val creditLimit: Double = 0.0,
     val creditDue: Double = 0.0,
-    val totaLifetimeValue: Double = 0.0,
+    val totalLifetimeValue: Double = 0.0,
     val totalTransactions: Int = 0
 ) {
     val hasPendingKhata: Boolean
