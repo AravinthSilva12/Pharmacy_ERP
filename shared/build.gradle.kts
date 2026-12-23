@@ -15,7 +15,11 @@
 
         android {
             namespace = "com.aravinth.pharmacyerp.shared"
-            compileSdk = libs.versions.android.compileSdk.get().toInt()
+            compileSdk {
+                version = release(37) {
+                    minorApiLevel = 2
+                }
+            }
             minSdk = libs.versions.android.minSdk.get().toInt()
 
             compilerOptions {
@@ -46,7 +50,7 @@
                 implementation(libs.androidx.lifecycle.viewmodelCompose)
                 implementation(libs.androidx.lifecycle.runtimeCompose)
                 implementation("org.jetbrains.compose.material:material-icons-core:1.7.3")
-                implementation("org.jetbrains.androidx.navigation:navigation-compose:2.9.0-beta02")
+                implementation("org.jetbrains.androidx.navigation:navigation-compose:2.10.0")
                 // Architecture, Storage & Network Infrastructure
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.kotlinx.serialization.json)
@@ -55,6 +59,7 @@
                 implementation(libs.ktor.client.core)
                 implementation(libs.ktor.client.content.negotiation)
                 implementation(libs.ktor.serialization.kotlinx.json)
+                implementation(libs.kotlinx.datetime)
             }
 
             commonTest.dependencies {
@@ -95,4 +100,11 @@
                 packageName.set("com.aravinth.pharmacyerp.database")
             }
         }
+    }
+
+    // Workaround for Kotlin Multiplatform setupLldbScript issue:
+    // Disable LLDBInitTask because this project does not use Kotlin Native targets,
+    // avoiding Gradle input validation errors for missing konanToolsDir.
+    tasks.matching { it.name == "setupLldbScript" }.configureEach {
+        enabled = false
     }

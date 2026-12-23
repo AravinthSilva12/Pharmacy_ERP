@@ -21,7 +21,9 @@ dependencies {
 
 android {
     namespace = "com.aravinth.pharmacyerp"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {version = release(37) {
+                  minorApiLevel = 2 }
+    }
 
     defaultConfig {
         applicationId = "com.aravinth.pharmacyerp"
