@@ -63,7 +63,7 @@ class VoidBillUseCase(
 
         //Fetch Batches:
         val verifiedBatches = mutableListOf<Pair<Batch, Int>>()
-        for((batchId, lines) in bill.items.groupBy { it.batchId }) {
+        for([batchId, lines] in bill.items.groupBy { it.batchId }) {
             val batch = batchRepository.getBatchById(batchId) ?: return Result.failure(IllegalArgumentException("Batch not found (id=$batchId)"))
             val restoredQty = lines.sumOf { it.quantity }
             verifiedBatches.add(batch to restoredQty)
@@ -114,7 +114,7 @@ class VoidBillUseCase(
         }
 
         billingRepository.updateBillStatus(billId = bill.id, billStatus = BillStatus.VOIDED)
-        for((batch, restoredQty) in verifiedBatches) {
+        for([batch, restoredQty] in verifiedBatches) {
            batchRepository.updateQuantity(batch.id, batch.currentStock + restoredQty)
            stockLogRepository.insertStockLog(
                StockLog(
@@ -138,7 +138,8 @@ class VoidBillUseCase(
                 )
             )
 
-            val khataNote = if(khataToReverse > 0.0) " (Khata reversed: ₹$khataToReverse)" else ""
+            val khataNote: String = if(khataToReverse > 0.0) " (Khata reversed: ₹$khataToReverse)" else ""
+
                 crmRepository.addInteractionLog(
                     InteractionLog(
                         customerId = customer.id,
