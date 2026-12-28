@@ -1,6 +1,10 @@
 package com.aravinth.pharmacyerp.domain.usecase.accounting
 
+import com.aravinth.pharmacyerp.domain.model.accounting.Account
+import com.aravinth.pharmacyerp.domain.model.accounting.JournalEntry
+import com.aravinth.pharmacyerp.domain.model.accounting.JournalLine
 import com.aravinth.pharmacyerp.domain.model.accounting.PayableStatus
+import com.aravinth.pharmacyerp.domain.model.accounting.SourceTransactionType
 import com.aravinth.pharmacyerp.domain.model.accounting.SupplierPaymentMode
 import com.aravinth.pharmacyerp.domain.model.billing.RBACUsers
 import com.aravinth.pharmacyerp.domain.repository.accounting.AccountingRepository
@@ -17,6 +21,9 @@ class SettleSupplierPaymentUseCase(
         supplierPaymentMode: SupplierPaymentMode,
         paymentDateIso: String,
         voucherNumber: String,
+        accountsPayableAccount: Account,
+        cashAccount: Account,
+        bankAccount: Account,
         operatorRole: RBACUsers,
         isPinOverrideVerified: Boolean = false
         ): Result<Long> {
@@ -75,6 +82,50 @@ if(roundedPayment > currentBalance ) {
     return Result.failure(IllegalArgumentException("Payment ₹$paymentAmount exceeds balance ₹$currentBalance"))
 }
 
+//Credit account selection based on payment mode:
+val creditAccount = when (supplierPaymentMode) {
+    SupplierPaymentMode.CASH -> cashAccount
+    SupplierPaymentMode.UPI, SupplierPaymentMode.BANK_TRANSFER -> bankAccount
+}
 
+val journalEntry = JournalEntry(
+    voucherNumber = trimmedVoucher,
+    sourceType = SourceTransactionType.VENDOR_PAYMENT,
+    sourceReferenceId = supplierDetail.id.toString(),
+    narration = "Supplier payment to ${supplierDetail.vendorName} (Inv #${supplierDetail.invoiceNumber}) via $supplierPaymentMode",
+    entryDateIso = trimmedDate,
+    lines = listOf(
+        JournalLine(
+            accountId = accountsPayableAccount.id,
+            accountName = accountsPayableAccount.name,
+            debitAmount = roundedPayment
+        ),
+        JournalLine(
+            accountId = creditAccount.id,
+            accountName = creditAccount.name,
+            creditAmount = roundedPayment
+        )
+    )
+)
+
+val journalEntryId = postJournalEntryUseCase(journalEntry)
+    .getOrElse { return Result.failure(it) }
+
+val newPaidAmount = (supplierDetail.paidAmount + roundedPayment).roundToPaise()
+val remainingAfter = (supplierDetail.totalAmount - newPaidAmount).roundToPaise()
+val newStatus = if (remainingAfter <= 0.0) {
+    PayableStatus.SETTLED
+} else {
+    supplierDetail.status
+}
+
+accountingRepository.upsertSupplierPayable(
+    supplierDetail.copy(
+        paidAmount = newPaidAmount,
+        status = newStatus
+    )
+)
+
+        return Result.success(journalEntryId)
     }
 }
