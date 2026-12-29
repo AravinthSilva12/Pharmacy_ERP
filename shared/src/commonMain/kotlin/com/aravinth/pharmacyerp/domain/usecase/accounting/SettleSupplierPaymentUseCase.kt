@@ -85,7 +85,7 @@ if(roundedPayment > currentBalance ) {
 //Credit account selection based on payment mode:
 val creditAccount = when (supplierPaymentMode) {
     SupplierPaymentMode.CASH -> cashAccount
-    SupplierPaymentMode.UPI, SupplierPaymentMode.BANK_TRANSFER -> bankAccount
+    SupplierPaymentMode.UPI, SupplierPaymentMode.CARD, SupplierPaymentMode.BANK_TRANSFER -> bankAccount
 }
 
 val journalEntry = JournalEntry(
